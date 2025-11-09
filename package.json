@@ -1,0 +1,28 @@
+{
+  "name": "lambda-send-digital-letter",
+  "version": "1.0.0",
+  "main": "dist/handler.js",
+  "types": "dist/handler.d.ts",
+  "scripts": {
+    "build": "tsc && cp package.json dist/package.json",
+    "bundle": "esbuild src/handler.ts --bundle --platform=node --target=node20 --outfile=dist/handler.js --external:@opentelemetry/*",
+    "prepare": "npm run build"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "^1.2.0",
+    "@opentelemetry/sdk-node": "^0.38.0",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.38.0",
+    "@opentelemetry/exporter-metrics-otlp-http": "^0.38.0",
+    "@opentelemetry/sdk-metrics": "^0.38.0",
+    "@opentelemetry/instrumentation-http": "^0.38.0",
+    "@opentelemetry/instrumentation-aws-lambda": "^0.38.0",
+    "@opentelemetry/resources": "^1.9.0",
+    "@opentelemetry/semantic-conventions": "^1.2.0",
+    "node-fetch": "^2.6.7",
+    "source-map-support": "^0.5.21"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.2",
+    "esbuild": "^0.19.0"
+  }
+}
